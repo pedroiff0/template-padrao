@@ -2,7 +2,18 @@ name: Melhoria na Documentação / Curso
 description: Sugerir correções, exemplos ou novos tópicos para os módulos em docs/ ou Wiki.
 title: "docs: "
 labels: ["type: docs", "area: docs", "status: triage"]
+assignees:
+  - pedroiff0
 body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: Tipo (Type)
+      options:
+        - docs (Documentação / Curso)
+        - test (Exercício prático)
+    validations:
+      required: true
   - type: input
     id: module
     attributes:
@@ -10,6 +21,11 @@ body:
       placeholder: "Ex.: docs/04-pull-requests-e-rulesets.md"
     validations:
       required: true
+  - type: input
+    id: branch
+    attributes:
+      label: Branch relacionada (se existir)
+      placeholder: "Ex.: docs/ajuste-modulo-04"
   - type: textarea
     id: suggestion
     attributes:

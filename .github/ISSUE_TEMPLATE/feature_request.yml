@@ -1,8 +1,35 @@
-name: Sugestão de Melhoria / Aula
+name: Sugestão de Melhoria / Feature
 description: Propor uma nova funcionalidade, melhoria ou tópico para o curso.
 title: "feat: "
 labels: ["type: feat", "status: triage"]
+assignees:
+  - pedroiff0
 body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: Tipo (Type)
+      options:
+        - feat (Nova funcionalidade)
+        - refactor (Melhoria estrutural)
+        - chore (Automação / Manutenção)
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Prioridade
+      options:
+        - priority: medium
+        - priority: high
+        - priority: low
+    validations:
+      required: true
+  - type: input
+    id: branch
+    attributes:
+      label: Branch relacionada (se existir)
+      placeholder: "Ex.: feat/nova-aula"
   - type: textarea
     id: problem
     attributes:
