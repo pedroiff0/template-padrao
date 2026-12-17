@@ -1,4 +1,4 @@
-name: PR Quality — Conventional Commits
+name: PR Quality — Conventional Commits & Descrição
 
 on:
   pull_request:
@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   conventional-title:
-    name: Validar Título do PR
+    name: Validar Título e Descrição do PR
     runs-on: ubuntu-latest
     steps:
       - name: Verificar padrão Conventional Commits no título
@@ -24,3 +24,14 @@ jobs:
             exit 1
           fi
           echo "OK: Título válido -> $PR_TITLE"
+
+      - name: Exigir descrição/comentário não vazio no PR
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          trimmed=$(echo "$PR_BODY" | tr -d '[:space:]')
+          if [ -z "$trimmed" ]; then
+            echo "ERRO: O Pull Request precisa ter descrição/comentário explicando a mudança."
+            exit 1
+          fi
+          echo "OK: Descrição preenchida."

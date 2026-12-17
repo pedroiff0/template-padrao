@@ -1,10 +1,14 @@
 ## Resumo
 
-<!-- Descreva o que foi alterado e por quê. -->
+<!-- Obrigatório: descreva o que foi alterado, por quê e como testar. -->
 
-## Issue relacionada
+## Metadados do PR
 
-Closes #
+- **Assignee / Revisor:** `@pedroiff0`
+- **Branch de origem → destino:** `feat/...` → `main`
+- **Issue relacionada:** `Closes #`
+- **Tipo:** `feat` | `fix` | `docs` | `chore` | `refactor` | `test`
+- **Prioridade:** `high` | `medium` | `low`
 
 ## Tipo de mudança
 
@@ -12,10 +16,12 @@ Closes #
 - [ ] `fix`: Correção de bug ou erro
 - [ ] `docs`: Atualização de documentação / curso
 - [ ] `chore`: Manutenção, CI, dependências ou configuração
+- [ ] `refactor`: Refatoração sem mudança de comportamento
 
-## Checklist
+## Checklist de Qualidade
 
-- [ ] Título do PR segue Conventional Commits (ex.: `feat: adiciona guia de rulesets`)
-- [ ] Commits estão claros e objetivos
-- [ ] Testei localmente e não há segredos/tokens expostos
-- [ ] Documentação atualizada (se aplicável)
+- [ ] Título do PR segue Conventional Commits (ex.: `feat(docs): adiciona aula sobre rulesets`)
+- [ ] Descrição/comentário explicativo preenchido (não vazio)
+- [ ] `make check` / testes e linters passaram localmente
+- [ ] Nenhum segredo, token ou `.env` exposto
+- [ ] Todos os comentários de revisão foram resolvidos

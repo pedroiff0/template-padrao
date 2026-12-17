@@ -2,11 +2,39 @@ name: Relato de Bug
 description: Reportar um erro ou comportamento inesperado no repositório.
 title: "fix: "
 labels: ["type: fix", "status: triage"]
+assignees:
+  - pedroiff0
 body:
   - type: markdown
     attributes:
       value: |
         Obrigado por reportar! Preencha os campos abaixo para facilitar a reprodução.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Tipo (Type)
+      options:
+        - fix (Bug / Erro)
+        - security (Falha ou risco de segurança)
+        - perf (Problema de desempenho)
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Prioridade
+      options:
+        - priority: medium
+        - priority: high
+        - priority: low
+    validations:
+      required: true
+  - type: input
+    id: branch
+    attributes:
+      label: Branch relacionada (se existir)
+      description: Informe a branch onde o bug ocorre ou onde está sendo corrigido.
+      placeholder: "Ex.: main ou fix/ajuste-ci"
   - type: textarea
     id: what-happened
     attributes:
@@ -23,15 +51,5 @@ body:
         1. Acesse '...'
         2. Execute '...'
         3. Veja o erro
-    validations:
-      required: true
-  - type: dropdown
-    id: severity
-    attributes:
-      label: Impacto
-      options:
-        - Baixo (cosmético / documentação)
-        - Médio (atrapalha o fluxo, mas há contorno)
-        - Alto (bloqueia uso principal)
     validations:
       required: true
