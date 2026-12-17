@@ -1,0 +1,27 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Ambientes e segredos
+.env
+.env.local
+.env.*.local
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Node / Web
+node_modules/
+dist/
+build/
+.next/
+
+# C / C++ / Java
+*.o
+*.out
+target/
+*.class

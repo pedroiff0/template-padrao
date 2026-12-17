@@ -1,0 +1,48 @@
+name: CI — Community Standards & Estrutura
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  community-standards:
+    name: Verificar Arquivos Padrão
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Validar arquivos obrigatórios de Community Standards
+        run: |
+          required_files=(
+            "README.md"
+            "LICENSE"
+            "CODE_OF_CONDUCT.md"
+            "CONTRIBUTING.md"
+            "SECURITY.md"
+            "SUPPORT.md"
+            "CHANGELOG.md"
+            "CITATION.cff"
+            ".editorconfig"
+            ".gitattributes"
+            ".gitignore"
+            ".github/CODEOWNERS"
+            ".github/PULL_REQUEST_TEMPLATE.md"
+            ".github/ISSUE_TEMPLATE/bug_report.yml"
+            ".github/ISSUE_TEMPLATE/feature_request.yml"
+            ".github/ISSUE_TEMPLATE/config.yml"
+            ".github/dependabot.yml"
+            ".github/release.yml"
+          )
+          for file in "${required_files[@]}"; do
+            if [ ! -s "$file" ]; then
+              echo "ERRO: Arquivo ausente ou vazio: $file"
+              exit 1
+            fi
+            echo "OK: $file"
+          done

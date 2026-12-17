@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Dúvidas e Perguntas (GitHub Discussions)
+    url: https://github.com/pedroiff0/template-padrao/discussions
+    about: Use Discussions para tirar dúvidas sobre Git, GitHub ou sobre o curso.
+  - name: Política de Segurança
+    url: https://github.com/pedroiff0/template-padrao/security/policy
+    about: Reporte vulnerabilidades de forma privada, nunca em Issues públicas.

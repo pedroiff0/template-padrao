@@ -1,0 +1,23 @@
+changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+    authors:
+      - dependabot[bot]
+  categories:
+    - title: "Novidades (Features)"
+      labels:
+        - "type: feat"
+    - title: "Correções (Fixes)"
+      labels:
+        - "type: fix"
+    - title: "Documentação & Curso"
+      labels:
+        - "type: docs"
+    - title: "Segurança & Manutenção"
+      labels:
+        - "area: security"
+        - "type: chore"
+    - title: "Outras mudanças"
+      labels:
+        - "*"

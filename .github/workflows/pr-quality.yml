@@ -1,0 +1,26 @@
+name: PR Quality — Conventional Commits
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  conventional-title:
+    name: Validar Título do PR
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar padrão Conventional Commits no título
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._-]+\))?(!)?: .+$'
+          if [[ ! "$PR_TITLE" =~ $pattern ]]; then
+            echo "ERRO: O título do PR deve seguir Conventional Commits."
+            echo "Recebido: $PR_TITLE"
+            echo "Exemplo:  feat(docs): adiciona aula sobre rulesets"
+            exit 1
+          fi
+          echo "OK: Título válido -> $PR_TITLE"

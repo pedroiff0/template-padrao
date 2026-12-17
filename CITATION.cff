@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Se você utilizar este template ou material didático em cursos e eventos, por favor cite conforme abaixo."
+title: "Template Padrão: Git e GitHub na Prática"
+type: software
+authors:
+  - family-names: "Rocha de Andrade"
+    given-names: "Pedro Henrique"
+    alias: "pedroiff0"
+repository-code: "https://github.com/pedroiff0/template-padrao"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-17
+keywords:
+  - git
+  - github
+  - template
+  - devops
+  - community-standards

@@ -1,0 +1,19 @@
+name: Sugestão de Melhoria / Aula
+description: Propor uma nova funcionalidade, melhoria ou tópico para o curso.
+title: "feat: "
+labels: ["type: feat", "status: triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Qual problema ou necessidade isso resolve?
+      placeholder: Gostaria de adicionar um exemplo prático de...
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solução proposta
+      placeholder: Criar uma seção em docs/ explicando...
+    validations:
+      required: true
